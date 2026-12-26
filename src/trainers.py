@@ -125,7 +125,7 @@ def _get_batch_logps(logits: torch.FloatTensor, labels: torch.LongTensor, averag
         # --------- expect_argmax, should be [B, M]
     per_token_prob_argmax = torch.exp(per_token_logps_argmax) #torch.gather(prob_logits, dim=2, index=labels_argmax.unsqueeze(2)).squeeze(2) #[B, M]
     per_token_prob_exceptargmax =  torch.ones_like(per_token_prob_argmax)* loss_mask - per_token_prob_argmax* loss_mask #[B, M]
-    per_token_logp_exceptargmax = torch.log(per_token_prob_exceptargmax + 1e-100)
+    per_token_logp_exceptargmax = torch.log(per_token_prob_exceptargmax + 1e-8)
         # --------- |A_o|_F, should be [B, 1]
     #prob_norm = torch.norm(prob_logits, dim=-1) # [B, M, V] -> [B, M]
     prob_norm = torch.linalg.vector_norm(prob_logits, ord=2, dim=-1) # [B, M, V] -> [B, M], doing the same thing with previous line
